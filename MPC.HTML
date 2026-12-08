@@ -1,0 +1,434 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>M.P.C | Moroccan Police Command</title>
+<style>
+:root{--bg:#080d17;--panel:#111b2b;--panel2:#17243a;--gold:#d6ad58;--text:#edf2fa;--muted:#91a1b8;--line:#263750;--green:#42c58a;--red:#e36b6b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif}
+button,input{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+#login{min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at top,#1b2e48,#080d17 65%)}
+.loginbox{width:min(420px,100%);background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:30px;box-shadow:0 20px 80px #0008}
+.logo{font-size:34px;font-weight:900;color:var(--gold);letter-spacing:3px;text-align:center}
+.subtitle{text-align:center;color:var(--muted);margin:8px 0 25px}
+input{width:100%;background:#0b1422;border:1px solid var(--line);color:white;border-radius:9px;padding:13px;margin:7px 0;outline:none}
+input:focus{border-color:var(--gold)}
+.btn{border:0;background:var(--gold);color:#15120a;font-weight:bold;border-radius:9px;padding:12px 17px}
+.btn:hover{filter:brightness(1.1)}
+.btn.secondary{background:#263750;color:white}
+.btn.danger{background:#713b42;color:white}
+.full{width:100%;margin-top:12px}
+#app{min-height:100vh}
+header{height:70px;background:#0d1726;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 24px;position:sticky;top:0;z-index:5}
+.brand{font-weight:900;color:var(--gold);font-size:22px;letter-spacing:2px}
+.header-right{display:flex;align-items:center;gap:15px;color:var(--muted);font-size:13px}
+.layout{display:flex;min-height:calc(100vh - 70px)}
+aside{width:245px;background:#0d1726;border-left:1px solid var(--line);padding:18px 12px}
+.navtitle{font-size:11px;color:var(--muted);padding:12px}
+.nav{display:block;width:100%;text-align:right;background:transparent;color:#cbd6e6;border:0;padding:13px;border-radius:8px;margin:3px 0}
+.nav:hover,.nav.active{background:#1b2a40;color:var(--gold)}
+main{padding:26px;width:100%;max-width:1500px;margin:auto}
+h1{font-size:25px;margin:0 0 8px}
+.desc{color:var(--muted);margin-bottom:24px;font-size:13px;line-height:1.8}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin:20px 0}
+.card,.panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:19px}
+.card small{color:var(--muted)}
+.number{font-size:27px;color:var(--gold);font-weight:bold;margin-top:10px}
+.panel{margin-top:17px}
+.panel h2{font-size:17px;margin:0 0 15px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row input{flex:1;min-width:220px}
+.notice{padding:13px;border:1px solid #66552e;background:#2b2415;color:#f0d99e;border-radius:9px;line-height:1.8;font-size:12px;margin:15px 0}
+.status{color:var(--muted);font-size:13px;margin:12px 0}
+.result{margin-top:18px}
+.profile-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:15px}
+.tag{background:#263750;padding:6px 10px;border-radius:20px;color:#d9e5f6;font-size:12px}
+.gridinfo{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:18px}
+.field{background:#0b1422;border:1px solid var(--line);padding:13px;border-radius:8px}
+.field small{display:block;color:var(--muted);margin-bottom:8px}
+.field strong{overflow-wrap:anywhere}
+table{width:100%;border-collapse:collapse;margin-top:12px;font-size:13px}
+td,th{text-align:right;padding:12px;border-bottom:1px solid var(--line)}
+th{color:var(--gold)}
+footer{text-align:center;color:#66768e;font-size:11px;padding:25px}
+.progress{height:9px;background:#263750;border-radius:20px;overflow:hidden;margin-top:10px}
+.progress div{height:100%;width:0;background:var(--gold);transition:width .2s}
+@media(max-width:760px){.layout{display:block}aside{width:100%;display:flex;overflow:auto;padding:8px}.navtitle{display:none}.nav{white-space:nowrap;width:auto}.header-right span{display:none}main{padding:16px}header{padding:0 14px}}
+@media print{header,aside,.no-print,footer{display:none!important}body{background:white;color:#111}main{padding:0}.panel,.field{background:white;color:#111;border:1px solid #aaa}.field small{color:#555}.tag{border:1px solid #aaa;color:#111}}
+</style>
+</head>
+<body>
+
+<section id="login">
+ <div class="loginbox">
+  <div class="logo">M.P.C</div>
+  <div class="subtitle">MOROCCAN POLICE COMMAND<br>نظام إدارة السجلات التجريبية</div>
+  <form id="loginForm">
+   <label>اسم المستخدم</label>
+   <input id="username" autocomplete="username" placeholder="Username" required>
+   <label>كلمة المرور</label>
+   <input id="password" type="password" autocomplete="current-password" placeholder="Password" required>
+   <button class="btn full">تسجيل الدخول</button>
+  </form>
+  <div class="notice">نسخة تجريبية مستقلة. لا تمثل جهة حكومية ولا تتصل بأي قاعدة بيانات رسمية.</div>
+  <div id="loginError" style="color:#ff8888;font-size:13px"></div>
+ </div>
+</section>
+
+<div id="app" class="hidden">
+ <header>
+  <div class="brand">M.P.C <small style="font-size:10px;color:#9aa8bb">COMMAND</small></div>
+  <div class="header-right"><span>نظام السجلات التجريبية</span><span id="userLabel">ADMIN</span><button class="btn secondary" onclick="logout()">خروج</button></div>
+ </header>
+ <div class="layout">
+  <aside>
+   <div class="navtitle">القائمة الرئيسية</div>
+   <button class="nav active" data-page="dashboard" onclick="go('dashboard',this)">▦ لوحة القيادة</button>
+   <button class="nav" data-page="registry" onclick="go('registry',this)">▣ قاعدة البيانات</button>
+   <button class="nav" data-page="generator" onclick="go('generator',this)">▤ ملف مالك السيارة</button>
+   <button class="nav" data-page="about" onclick="go('about',this)">ⓘ حول النظام</button>
+  </aside>
+  <main id="main"></main>
+ </div>
+ <footer>M.P.C — Independent fictional records project · Not an official government system</footer>
+</div>
+
+<script>
+"use strict";
+
+/* DEMO LOGIN — CHANGE THESE VALUES BEFORE SHARING */
+const ADMIN_USER = "admin";
+const ADMIN_PASSWORD = "MPC2026";
+
+/* FICTIONAL DATA SETTINGS */
+const TOTAL = 300000;
+const DB_NAME = "MPC_DEMO_DATABASE";
+let db = null;
+let generationPromise = null;
+let currentPage = "dashboard";
+
+const cities = ["الرباط","الدار البيضاء","سلا","فاس","مراكش","طنجة","أكادير","مكناس","وجدة","القنيطرة","تطوان","الجديدة"];
+const makes = ["Dacia","Renault","Peugeot","Volkswagen","Toyota","Hyundai","Fiat","Ford","Kia","Citroen"];
+const models = ["Logan","Clio","208","Golf","Corolla","i10","Punto","Focus","Rio","C3"];
+const colors = ["أبيض","أسود","رمادي","أزرق","أحمر","فضي"];
+const firstNames = ["محمد","يوسف","أمين","حمزة","سعيد","عمر","ياسين","إبراهيم","أيوب","أنس"];
+const lastNames = ["العمراني","العلوي","الفاسي","الإدريسي","المنصوري","الكتاني","المرابط","الزهراني","البقالي","الحمداوي"];
+
+function randomFrom(arr,n){return arr[n % arr.length]}
+function makePlate(i){
+ const letters=["أ","ب","ج","د","هـ","و","ز","ح","ط","ي"];
+ const number=String((i*7919)%100000).padStart(5,"0");
+ const letter=randomFrom(letters,Math.floor((i-1)/100000));
+ const suffix=(i%8)+1;
+ return number+"-"+letter+"-"+suffix;
+}
+function makeCitizen(i){
+ return {
+  id:"MP-"+String(i).padStart(6,"0"),
+  name:randomFrom(firstNames,i)+ " "+randomFrom(lastNames,Math.floor(i/3)),
+  city:randomFrom(cities,i*7),
+  birthYear:1970+(i%35),
+  profession:["موظف","تاجر","تقني","طالب","حرفي","مهنة تجريبية"][i%6],
+  recordType:"ملف تجريبي",
+  status:"بيانات افتراضية"
+ };
+}
+function makeVehicle(i){
+ const owner=makeCitizen(i);
+ return {
+  id:"VH-"+String(i).padStart(6,"0"),
+  plate:makePlate(i),
+  make:randomFrom(makes,i),
+  model:randomFrom(models,i*3),
+  color:randomFrom(colors,i*5),
+  year:2005+(i%21),
+  city:owner.city,
+  ownerId:owner.id,
+  ownerName:owner.name
+ };
+}
+
+function openDB(){
+ return new Promise((resolve,reject)=>{
+  const request=indexedDB.open(DB_NAME,1);
+  request.onupgradeneeded=()=>{
+   const d=request.result;
+   if(!d.objectStoreNames.contains("vehicles")){
+    const s=d.createObjectStore("vehicles",{keyPath:"id"});
+    s.createIndex("plate","plate",{unique:true});
+    s.createIndex("ownerId","ownerId");
+    s.createIndex("city","city");
+   }
+   if(!d.objectStoreNames.contains("citizens")){
+    const s=d.createObjectStore("citizens",{keyPath:"id"});
+    s.createIndex("name","name");
+    s.createIndex("city","city");
+   }
+  };
+  request.onsuccess=()=>resolve(request.result);
+  request.onerror=()=>reject(request.error);
+ });
+}
+function countStore(name){
+ return new Promise((resolve,reject)=>{
+  const r=db.transaction(name,"readonly").objectStore(name).count();
+  r.onsuccess=()=>resolve(r.result);
+  r.onerror=()=>reject(r.error);
+ });
+}
+function addBatch(start,end){
+ return new Promise((resolve,reject)=>{
+  const tx=db.transaction(["vehicles","citizens"],"readwrite");
+  const vs=tx.objectStore("vehicles"),cs=tx.objectStore("citizens");
+  for(let i=start;i<=end;i++){
+   const c=makeCitizen(i);
+   const v=makeVehicle(i);
+   cs.put(c);
+   vs.put(v);
+  }
+  tx.oncomplete=resolve;
+  tx.onerror=()=>reject(tx.error);
+  tx.onabort=()=>reject(tx.error);
+ });
+}
+async function generateDatabase(){
+ if(generationPromise) return generationPromise;
+ generationPromise=(async()=>{
+  const vCount=await countStore("vehicles");
+  const cCount=await countStore("citizens");
+  const start=Math.min(vCount,cCount)+1;
+  if(vCount>=TOTAL && cCount>=TOTAL){
+   setProgress(TOTAL,TOTAL,"قاعدة البيانات جاهزة.");
+   return;
+  }
+  const status=document.getElementById("dbStatus");
+  if(status)status.textContent="جاري إنشاء السجلات التجريبية...";
+  for(let i=start;i<=TOTAL;i+=1000){
+   const end=Math.min(i+999,TOTAL);
+   await addBatch(i,end);
+   setProgress(end,TOTAL,"جاري إنشاء السجلات...");
+  }
+  setProgress(TOTAL,TOTAL,"تم إنشاء قاعدة البيانات التجريبية بنجاح.");
+ })().catch(err=>{
+  console.error(err);
+  setProgress(0,TOTAL,"تعذر إنشاء البيانات. تحقق من مساحة التخزين.");
+  throw err;
+ }).finally(()=>{generationPromise=null});
+ return generationPromise;
+}
+function setProgress(done,total,message){
+ const bar=document.getElementById("progressBar");
+ const label=document.getElementById("dbStatus");
+ const count=document.getElementById("progressCount");
+ if(bar)bar.style.width=(done/total*100)+"%";
+ if(label)label.textContent=message;
+ if(count)count.textContent=done.toLocaleString("en")+" / "+total.toLocaleString("en");
+}
+
+document.getElementById("loginForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const u=document.getElementById("username").value.trim();
+ const p=document.getElementById("password").value;
+ if(u===ADMIN_USER && p===ADMIN_PASSWORD){
+  sessionStorage.setItem("mpc_demo_session","1");
+  showApp();
+ }else{
+  document.getElementById("loginError").textContent="معلومات الدخول غير صحيحة.";
+ }
+});
+function logout(){
+ sessionStorage.removeItem("mpc_demo_session");
+ document.getElementById("app").classList.add("hidden");
+ document.getElementById("login").classList.remove("hidden");
+}
+async function showApp(){
+ document.getElementById("login").classList.add("hidden");
+ document.getElementById("app").classList.remove("hidden");
+ document.getElementById("userLabel").textContent=ADMIN_USER.toUpperCase();
+ try{db=await openDB();go("dashboard");}
+ catch(e){alert("المتصفح لم يسمح بفتح قاعدة البيانات: "+e.message);}
+}
+function go(page,button){
+ currentPage=page;
+ document.querySelectorAll(".nav").forEach(n=>n.classList.toggle("active",n.dataset.page===page));
+ const main=document.getElementById("main");
+ if(page==="dashboard") main.innerHTML=dashboardHTML();
+ if(page==="registry") main.innerHTML=registryHTML();
+ if(page==="generator") main.innerHTML=generatorHTML();
+ if(page==="about") main.innerHTML=aboutHTML();
+ if(page==="dashboard") updateDashboard();
+ if(page==="registry") updateRegistry();
+}
+function dashboardHTML(){
+ return `
+ <h1>لوحة القيادة</h1>
+ <div class="desc">مرحبا بك في نظام M.P.C لإدارة السجلات التجريبية.</div>
+ <div class="cards">
+  <div class="card"><small>السيارات المسجلة تجريبياً</small><div class="number" id="vTotal">...</div></div>
+  <div class="card"><small>ملفات المواطنين التجريبية</small><div class="number" id="cTotal">...</div></div>
+  <div class="card"><small>حالة قاعدة البيانات</small><div class="number" style="font-size:18px" id="dbReady">...</div></div>
+ </div>
+ <div class="panel">
+  <h2>حالة النظام</h2>
+  <div class="notice">كل البيانات داخل هذا المشروع مولدة عشوائياً لأغراض العرض والاختبار. لا تستعمل لاتخاذ قرارات أمنية أو قانونية.</div>
+  <button class="btn" onclick="go('generator')">فتح مولد ملفات المالك</button>
+  <button class="btn secondary" onclick="go('registry')">فتح قاعدة البيانات</button>
+ </div>`;
+}
+async function updateDashboard(){
+ try{
+  const v=await countStore("vehicles"),c=await countStore("citizens");
+  document.getElementById("vTotal").textContent=v.toLocaleString("en");
+  document.getElementById("cTotal").textContent=c.toLocaleString("en");
+  document.getElementById("dbReady").textContent=(v>=TOTAL&&c>=TOTAL)?"جاهزة":"غير مكتملة";
+ }catch(e){}
+}
+function registryHTML(){
+ return `
+ <h1>قاعدة البيانات الموسعة</h1>
+ <div class="desc">البحث في سجلات السيارات والملفات التجريبية المحفوظة على هذا المتصفح.</div>
+ <div class="panel">
+  <h2>توليد قاعدة البيانات</h2>
+  <div class="status" id="dbStatus">قاعدة البيانات في انتظار التهيئة.</div>
+  <div class="progress"><div id="progressBar"></div></div>
+  <div class="status" id="progressCount">0 / 300,000</div>
+  <button class="btn" onclick="startGeneration()">إنشاء 300,000 سجل تجريبي</button>
+ </div>
+ <div class="panel">
+  <h2>البحث عن سيارة</h2>
+  <div class="row"><input id="vehicleSearch" placeholder="أدخل matricule كامل مثل 07919-أ-2"><button class="btn" onclick="searchVehicle()">بحث</button></div>
+  <div id="vehicleResults" class="result"></div>
+ </div>
+ <div class="panel">
+  <h2>البحث عن ملف تجريبي</h2>
+  <div class="row"><input id="citizenSearch" placeholder="أدخل رقم الملف MP-000001"><button class="btn" onclick="searchCitizen()">بحث</button></div>
+  <div id="citizenResults" class="result"></div>
+ </div>`;
+}
+async function updateRegistry(){
+ const v=await countStore("vehicles"),c=await countStore("citizens");
+ setProgress(Math.min(v,c),TOTAL,(v>=TOTAL&&c>=TOTAL)?"قاعدة البيانات جاهزة.":"اضغط على الزر لإنشاء السجلات.");
+}
+async function startGeneration(){
+ try{await generateDatabase();}
+ catch(e){alert("وقع خطأ أثناء إنشاء قاعدة البيانات. جرب متصفحاً آخر أو وفر مساحة تخزين.");}
+}
+function getByKey(store,key){
+ return new Promise((resolve,reject)=>{
+  const r=db.transaction(store,"readonly").objectStore(store).get(key);
+  r.onsuccess=()=>resolve(r.result||null);
+  r.onerror=()=>reject(r.error);
+ });
+}
+function normalizePlate(s){
+ return s.trim().replace(/\s+/g,"").replace(/[–—]/g,"-");
+}
+async function searchVehicle(){
+ const input=document.getElementById("vehicleSearch").value;
+ const out=document.getElementById("vehicleResults");
+ const plate=normalizePlate(input);
+ if(!plate){out.innerHTML="<p>أدخل رقم التسجيل أولا.</p>";return;}
+ out.innerHTML="<p class='status'>جاري البحث...</p>";
+ try{
+  const vehicle=await getByKey("vehicles",await findVehicleIdByPlate(plate));
+  if(!vehicle){out.innerHTML="<p>لم يتم العثور على سجل مطابق. تأكد من إنشاء قاعدة البيانات ومن كتابة matricule بشكل صحيح.</p>";return;}
+  const owner=await getByKey("citizens",vehicle.ownerId);
+  out.innerHTML=vehicleHTML(vehicle,owner);
+ }catch(e){out.textContent="حدث خطأ أثناء البحث.";}
+}
+function findVehicleIdByPlate(plate){
+ return new Promise((resolve,reject)=>{
+  const tx=db.transaction("vehicles","readonly");
+  const index=tx.objectStore("vehicles").index("plate");
+  const r=index.get(plate);
+  r.onsuccess=()=>resolve(r.result?r.result.id:null);
+  r.onerror=()=>reject(r.error);
+ });
+}
+async function searchCitizen(){
+ const id=document.getElementById("citizenSearch").value.trim().toUpperCase();
+ const out=document.getElementById("citizenResults");
+ if(!id){out.innerHTML="<p>أدخل رقم الملف.</p>";return;}
+ const c=await getByKey("citizens",id);
+ if(!c){out.innerHTML="<p>لم يتم العثور على الملف.</p>";return;}
+ out.innerHTML=citizenHTML(c);
+}
+function vehicleHTML(v,c){
+ if(!c)return "<p>لم يتم العثور على ملف المالك التجريبي.</p>";
+ return `
+ <div class="panel">
+  <div class="profile-head"><div><h2>ملف مالك المركبة</h2><span class="tag">ملف تجريبي — غير رسمي</span></div><button class="btn no-print" onclick="print()">طباعة / PDF</button></div>
+  <div class="gridinfo">
+   ${field("رقم التسجيل",v.plate)}
+   ${field("رقم المركبة",v.id)}
+   ${field("اسم المالك الافتراضي",c.name)}
+   ${field("رقم الملف الافتراضي",c.id)}
+   ${field("المدينة",v.city)}
+   ${field("الشركة",v.make)}
+   ${field("الطراز",v.model)}
+   ${field("اللون",v.color)}
+   ${field("سنة الصنع",v.year)}
+   ${field("سنة الميلاد الافتراضية",c.birthYear)}
+   ${field("المهنة الافتراضية",c.profession)}
+   ${field("نوع السجل",c.recordType)}
+  </div>
+  <div class="notice">هذه معلومات مولدة آلياً. لا تمثل هوية مالك حقيقي ولا تثبت ملكية أي مركبة.</div>
+ </div>`;
+}
+function field(label,value){
+ return `<div class="field"><small>${escapeHTML(label)}</small><strong>${escapeHTML(String(value??""))}</strong></div>`;
+}
+function citizenHTML(c){
+ return `<div class="panel"><div class="profile-head"><h2>الملف التجريبي</h2><button class="btn no-print" onclick="print()">طباعة / PDF</button></div>
+ <div class="gridinfo">${field("رقم الملف",c.id)}${field("الاسم الافتراضي",c.name)}${field("المدينة",c.city)}${field("سنة الميلاد الافتراضية",c.birthYear)}${field("المهنة الافتراضية",c.profession)}${field("الحالة",c.status)}</div>
+ <div class="notice">هذا الملف افتراضي وليس سجلاً مدنياً حقيقياً.</div></div>`;
+}
+function escapeHTML(s){
+ return s.replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+}
+function generatorHTML(){
+ return `
+ <h1>Vehicle Owner File Generator</h1>
+ <div class="desc">أدخل matricule للحصول على ملف السيارة والمالك الافتراضي المرتبط بها.</div>
+ <div class="panel">
+  <h2>إنشاء ملف المالك</h2>
+  <div class="notice">خاصك تولّد قاعدة البيانات أولا من صفحة قاعدة البيانات. هذا المولد يعرض بيانات تجريبية فقط ولا يكشف هوية مالك حقيقي.</div>
+  <label>Matricule / رقم التسجيل</label>
+  <div class="row"><input id="generatorPlate" placeholder="مثال: 07919-أ-2"><button class="btn" onclick="generateOwnerFile()">إنشاء الملف</button></div>
+  <div id="ownerOutput" class="result"></div>
+ </div>`;
+}
+async function generateOwnerFile(){
+ const plate=document.getElementById("generatorPlate").value;
+ const out=document.getElementById("ownerOutput");
+ if(!plate.trim()){out.innerHTML="<p>أدخل matricule أولا.</p>";return;}
+ out.innerHTML="<p class='status'>جاري البحث وإنشاء الملف...</p>";
+ try{
+  const id=await findVehicleIdByPlate(normalizePlate(plate));
+  if(!id){out.innerHTML="<p>لم يتم العثور على matricule. تأكد من توليد قاعدة البيانات وكتابة الرقم بشكل صحيح.</p>";return;}
+  const v=await getByKey("vehicles",id);
+  const c=await getByKey("citizens",v.ownerId);
+  out.innerHTML=vehicleHTML(v,c);
+ }catch(e){out.innerHTML="<p>وقع خطأ أثناء إنشاء الملف.</p>";}
+}
+function aboutHTML(){
+ return `
+ <h1>حول M.P.C</h1>
+ <div class="panel">
+  <h2>Moroccan Police Command — Demo Edition</h2>
+  <p style="line-height:2;color:#b8c5d8">مشروع مستقل للتعلم وتجربة إدارة قواعد البيانات والبحث عن المركبات والملفات الافتراضية.</p>
+  <div class="notice">M.P.C ليس نظاماً رسمياً تابعاً للشرطة أو الحكومة المغربية. لا يحتوي على بيانات حقيقية ولا يتصل بأي نظام حكومي.</div>
+  <p>اسم المستخدم التجريبي: <b>admin</b></p>
+  <p>كلمة المرور التجريبية: <b>MPC2026</b></p>
+  <p>قاعدة البيانات: IndexedDB داخل المتصفح.</p>
+ </div>`;
+}
+if(sessionStorage.getItem("mpc_demo_session")==="1") showApp();
+</script>
+</body>
+</html>
